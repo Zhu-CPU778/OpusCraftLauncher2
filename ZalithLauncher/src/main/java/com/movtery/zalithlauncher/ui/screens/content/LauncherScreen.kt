@@ -20,7 +20,6 @@ package com.movtery.zalithlauncher.ui.screens.content
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -43,7 +42,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -94,7 +92,6 @@ import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.AnimatedDirection
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.CutoutBox
-import com.movtery.zalithlauncher.ui.activities.HtmlLauncherActivity
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.PetModelView
 import com.movtery.zalithlauncher.ui.components.ScalingIconButton
@@ -620,36 +617,6 @@ private fun ActionMenuContent(
                     placeholderSize = 34.dp,
                     textSpacer = 0.dp,
                 )
-            }
-
-            val context = LocalContext.current
-            BackgroundCard(
-                modifier = Modifier.fillMaxWidth(),
-                shape = rememberSettingsCardShape(CardPosition.Top),
-                onClick = {
-                    context.startActivity(
-                        Intent(context, HtmlLauncherActivity::class.java)
-                    )
-                }
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        modifier = Modifier.size(20.dp),
-                        painter = painterResource(R.drawable.ic_add),
-                        contentDescription = null
-                    )
-                    Text(
-                        text = "HTML 我的世界 · 模组转换",
-                        maxLines = 1,
-                        style = MaterialTheme.typography.titleSmall
-                    )
-                }
             }
 
             val isRefreshing by VersionsManager.isRefreshing.collectAsStateWithLifecycle()

@@ -330,8 +330,9 @@ fun LauncherSettingsScreen(
                                 LauncherSettings.launcherColorTheme.save(ColorThemeType.CUSTOM)
                                 LauncherSettings.launcherCustomColor.save(0xFF2F6BD8.toInt())
                                 LauncherSettings.launcherCustomPaletteStyle.save(com.materialkolor.PaletteStyle.Vibrant)
-                                LauncherSettings.launcherBackgroundOpacity.save(100)
-                                LauncherSettings.backgroundBlur.save(30)
+                                // 毛玻璃只有在背景不透明度 < 100 时才生效（BackgroundGlass.kt 的判定）
+                                LauncherSettings.launcherBackgroundOpacity.save(72)
+                                LauncherSettings.backgroundBlur.save(26)
                                 LauncherSettings.backgroundBlurType.save(BackgroundBlur.Foreground)
                             }
                         )

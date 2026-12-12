@@ -113,7 +113,8 @@ fun WebViewScreen(
 
                 //网址，可供用户复制
                 AnimatedVisibility(
-                    visible = webUrl.isNotEmptyOrBlank()
+                    // 内置的 file:// 游戏不显示地址栏（不是套壳网页）
+                    visible = webUrl.isNotEmptyOrBlank() && !webUrl.startsWith("file://")
                 ) {
                     MarqueeText(
                         modifier = Modifier

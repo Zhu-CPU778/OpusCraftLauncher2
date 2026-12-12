@@ -148,5 +148,17 @@ class ZLApplication : Application(), SingletonImageLoader.Factory {
     private fun initializeData() {
         AccountsManager.initialize(this)
         GamePathManager.initialize(this)
+        // 首次启动铺一张自家的液态玻璃壁纸（毛玻璃卡片的采样底图），之后用户可在设置里随便换
+        try {
+            val bg = PathManager.FILE_LAUNCHER_BACKGROUND
+            if (!bg.exists() || bg.length() == 0L) {
+                bg.parentFile?.mkdirs()
+                assets.open("opusmc/wallpaper.png").use { input ->
+                    bg.outputStream().use { output -> input.copyTo(output) }
+                }
+            }
+        } catch (e: Exception) {
+            Logger.warning("Startup", "Failed to install the default launcher background", e)
+        }
     }
 }
