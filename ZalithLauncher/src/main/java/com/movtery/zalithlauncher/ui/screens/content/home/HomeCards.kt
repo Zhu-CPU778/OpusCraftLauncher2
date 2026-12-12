@@ -19,6 +19,14 @@
 package com.movtery.zalithlauncher.ui.screens.content.home
 
 import androidx.compose.foundation.clickable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,7 +55,7 @@ import com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardCon
 class SystemCard(val id: String, val content: @Composable () -> Unit)
 
 /** 打开本家 OpusMC（启动器内直接进游戏，不是套壳网页） */
-val LocalOpenOpusMc = staticCompositionLocalOf<() -> Unit> { {} }
+val LocalOpenOpusMc = staticCompositionLocalOf<(String) -> Unit> { {} }
 
 /**
  * 用户卡片图标的圆角
@@ -102,7 +110,8 @@ object HomeCards {
 
     /** 系统卡片（不可变更） */
     fun systemCards(): List<SystemCard> = buildList {
-        add(opusMcCard())
+        add(opusMcCard("system_opusmc", "game.html", "OpusMC 26.3", "还原增强版 · 含音效 · 38 个模组贴合，点一下直接进游戏"))
+        add(opusMcCard("system_opusmc_262", "game_262.html", "OpusMC 26.2", "旧版内容（0.03 那一批）· 含音效，点一下直接进游戏"))
         if (BuildConfig.DEBUG) {
             add(debugWarningCard())
         }
@@ -114,26 +123,43 @@ object HomeCards {
     /**
      * 本家入口：点一下直接在启动器里打开 OpusMC
      */
-    private fun opusMcCard() = SystemCard(id = "system_opusmc") {
+    private fun opusMcCard(id: String, page: String, title: String, sub: String) = SystemCard(id = id) {
         val open = LocalOpenOpusMc.current
+        val interaction = remember { MutableInteractionSource() }
+        val pressed by interaction.collectIsPressedAsState()
+        // 和 ZL2 原生卡片一样的弹动：按下缩一点，松手用弹簧回弹
+        val scale by animateFloatAsState(
+            targetValue = if (pressed) 0.955f else 1f,
+            animationSpec = spring(dampingRatio = 0.42f, stiffness = Spring.StiffnessMediumLow),
+            label = "opusmc_card_bounce"
+        )
         BackgroundCard(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                },
             shape = MaterialTheme.shapes.extraLarge
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = open)
+                    .clickable(
+                        interactionSource = interaction,
+                        indication = null,
+                        onClick = { open(page) }
+                    )
                     .padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    text = "OpusMC",
+                    text = title,
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
                     modifier = Modifier.alpha(0.8f),
-                    text = "26.3 还原增强版 · 含音效，点一下直接进游戏",
+                    text = sub,
                     style = MaterialTheme.typography.bodySmall
                 )
             }

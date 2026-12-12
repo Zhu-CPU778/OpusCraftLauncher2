@@ -20,6 +20,9 @@ package com.movtery.zalithlauncher.ui.screens.content
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
+import com.movtery.zalithlauncher.ui.activities.HtmlLauncherActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -134,7 +137,7 @@ fun LauncherScreen(
     onLaunchGame: (Version?) -> Unit,
     onQuickPlayServer: (Version?, String) -> Unit,
     onOpenLink: (String) -> Unit,
-    onOpenOpusMc: () -> Unit,
+    onOpenOpusMc: (String) -> Unit,
     startGuideOnce: (GuideKeys.Keys) -> Unit,
 ) {
     LaunchedEffect(Unit) {
@@ -267,7 +270,7 @@ fun LauncherScreen(
 @Composable
 private fun ContentMenu(
     isVisible: Boolean,
-    onOpenOpusMc: () -> Unit,
+    onOpenOpusMc: (String) -> Unit,
     onLaunchGame: (Version) -> Unit,
     onQuickPlayServer: (Version?, String) -> Unit,
     onOpenVersionSettings: (Version) -> Unit,
@@ -617,6 +620,37 @@ private fun ActionMenuContent(
                     placeholderSize = 34.dp,
                     textSpacer = 0.dp,
                 )
+            }
+
+            // 模组转换：把 Java / 基岩的模组包转成引擎能读的格式（自家工具页）
+            val context = LocalContext.current
+            BackgroundCard(
+                modifier = Modifier.fillMaxWidth(),
+                shape = rememberSettingsCardShape(CardPosition.Top),
+                onClick = {
+                    context.startActivity(
+                        Intent(context, HtmlLauncherActivity::class.java)
+                    )
+                }
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        modifier = Modifier.size(20.dp),
+                        painter = painterResource(R.drawable.ic_add),
+                        contentDescription = null
+                    )
+                    Text(
+                        text = "模组转换",
+                        maxLines = 1,
+                        style = MaterialTheme.typography.titleSmall
+                    )
+                }
             }
 
             val isRefreshing by VersionsManager.isRefreshing.collectAsStateWithLifecycle()
