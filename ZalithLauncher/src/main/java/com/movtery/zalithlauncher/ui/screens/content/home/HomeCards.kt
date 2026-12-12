@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -43,6 +45,9 @@ import com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardCon
 
 /** 系统卡片（不可变更），由启动器自行提供并绘制在网格之外 */
 class SystemCard(val id: String, val content: @Composable () -> Unit)
+
+/** 打开本家 OpusMC（启动器内直接进游戏，不是套壳网页） */
+val LocalOpenOpusMc = staticCompositionLocalOf<() -> Unit> { {} }
 
 /**
  * 用户卡片图标的圆角
@@ -97,6 +102,7 @@ object HomeCards {
 
     /** 系统卡片（不可变更） */
     fun systemCards(): List<SystemCard> = buildList {
+        add(opusMcCard())
         if (BuildConfig.DEBUG) {
             add(debugWarningCard())
         }
@@ -105,6 +111,35 @@ object HomeCards {
     /**
      * debug版本关不掉的警告，防止有人把测试版当正式版用 XD
      */
+    /**
+     * 本家入口：点一下直接在启动器里打开 OpusMC
+     */
+    private fun opusMcCard() = SystemCard(id = "system_opusmc") {
+        val open = LocalOpenOpusMc.current
+        BackgroundCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = open)
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = "OpusMC",
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(
+                    modifier = Modifier.alpha(0.8f),
+                    text = "26.3 还原增强版 · 含音效，点一下直接进游戏",
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
+    }
+
     private fun debugWarningCard() = SystemCard(id = "system_debug_warning") {
         BackgroundCard(
             modifier = Modifier.fillMaxWidth(),

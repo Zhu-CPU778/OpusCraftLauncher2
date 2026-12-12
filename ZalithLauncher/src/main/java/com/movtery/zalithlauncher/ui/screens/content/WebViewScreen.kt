@@ -147,6 +147,13 @@ fun WebViewScreen(
 
                             settings.javaScriptEnabled = true
                             settings.domStorageEnabled = true
+                            //本家 OpusMC 放在 assets 里，用 file:// 打开要允许读本地文件
+                            if (key.url.startsWith("file://")) {
+                                settings.allowFileAccess = true
+                                settings.allowFileAccessFromFileURLs = true
+                                settings.allowUniversalAccessFromFileURLs = true
+                                settings.mediaPlaybackRequiresUserGesture = false
+                            }
                             CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                             settings.cacheMode = WebSettings.LOAD_NO_CACHE
                             loadUrl(key.url)

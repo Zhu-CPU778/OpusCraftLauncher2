@@ -550,6 +550,13 @@ private fun NavigationUI(
                         onOpenLink = {
                             eventViewModel.sendEvent(EventViewModel.Event.OpenLink(it))
                         },
+                        onOpenOpusMc = {
+                            //启动器内直接打开本家 OpusMC（assets 里内置的单文件游戏）
+                            screenBackStackModel.mainScreen.navigateTo(
+                                screenKey = NormalNavKey.WebScreen("file:///android_asset/opusmc/game.html"),
+                                useClassEquality = true
+                            )
+                        },
                         startGuideOnce = { keys ->
                             eventViewModel.sendStartGuideOnce(keys)
                         }

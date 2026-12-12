@@ -319,6 +319,22 @@ fun LauncherSettingsScreen(
                                 }
                             }
                         )
+
+                        // 液态玻璃一键主题（只改外观，其他个性化设置一律保留）
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Bottom,
+                            title = stringResource(R.string.settings_launcher_glass_title),
+                            summary = stringResource(R.string.settings_launcher_glass_summary),
+                            onClick = {
+                                LauncherSettings.launcherColorTheme.save(ColorThemeType.CUSTOM)
+                                LauncherSettings.launcherCustomColor.save(0xFF2F6BD8.toInt())
+                                LauncherSettings.launcherCustomPaletteStyle.save(com.materialkolor.PaletteStyle.Vibrant)
+                                LauncherSettings.launcherBackgroundOpacity.save(100)
+                                LauncherSettings.backgroundBlur.save(30)
+                                LauncherSettings.backgroundBlurType.save(BackgroundBlur.Foreground)
+                            }
+                        )
                     }
                 }
             }
